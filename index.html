@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Megamp | Battery Warranty Claims</title>
+<style>
+:root{--navy:#14233f;--orange:#f28c28;--ink:#202b3c;--muted:#6b7788;--line:#e5e9f0;--bg:#f5f7fb;--white:#fff;--green:#16845b;--red:#c84949;--blue:#4169a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:22px max(24px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;font-size:21px;letter-spacing:1.5px}.brand span{color:var(--orange)}.subtitle{font-size:12px;color:#cbd4e3;margin-top:4px}
+.user{font-size:13px;color:#dbe3ef;border:1px solid #43516a;padding:9px 13px;border-radius:20px}
+main{max-width:1180px;margin:30px auto;padding:0 22px}.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+h1{font-size:27px;margin:0;color:var(--navy)}.lead{color:var(--muted);margin:7px 0 0;font-size:14px}
+.today{font-size:12px;color:var(--muted);white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:14px;margin-bottom:22px}
+.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 18px;box-shadow:0 3px 12px #17233a08}
+.metric .label{font-size:12px;color:var(--muted);font-weight:600}.metric .num{font-size:29px;font-weight:750;margin-top:8px;color:var(--navy)}.metric.total{border-top:3px solid var(--orange)}.metric.new{border-top:3px solid #6c87b6}.metric.inspect{border-top:3px solid var(--orange)}.metric.approved{border-top:3px solid var(--green)}.metric.rejected{border-top:3px solid var(--red)}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #17233a08;overflow:hidden}
+.panel-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.panel-head h2{font-size:17px;color:var(--navy);margin:0}.tools{display:flex;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;font-size:13px;border:1px solid #d9dfE8;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);outline:none}
+input{width:230px}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4169a81a}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:820px}th{text-align:left;background:#f8f9fc;color:#667286;font-size:11px;text-transform:uppercase;letter-spacing:.55px;padding:13px 18px;font-weight:700}td{padding:15px 18px;border-top:1px solid #edf0f4;font-size:13px}tbody tr:hover{background:#fbfcfe}.claim{font-weight:700;color:var(--navy)}.serial{font-family:Consolas,monospace;font-size:12px;color:#647187}
+.pill{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}.p-new{background:#edf2fa;color:#47618b}.p-inspection{background:#fff2e4;color:#ad641b}.p-approved{background:#e6f5ee;color:#14764e}.p-rejected{background:#fdecec;color:#b33d3d}
+.action{border:0;border-radius:7px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;background:var(--navy);color:white}.action:hover{background:#263d64}.action:disabled{background:#e9edf2;color:#8b95a4;cursor:not-allowed}.decision{display:flex;gap:5px}.approve{background:var(--green)}.reject{background:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:35px}.footer{color:#8a94a3;font-size:11px;text-align:center;margin:18px 0 30px}
+.toast{position:fixed;right:22px;bottom:22px;background:#172943;color:white;padding:12px 17px;border-radius:9px;box-shadow:0 8px 24px #0002;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,1fr)}.heading{align-items:start;flex-direction:column}.panel-head{align-items:start;flex-direction:column}.tools{width:100%}input{flex:1;width:auto}}
+@media(max-width:430px){header{padding:18px}.metrics{grid-template-columns:1fr 1fr}main{padding:0 13px;margin-top:22px}.metric{padding:13px}.metric .num{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">MEGA<span>MP</span></div><div class="subtitle">BATTERY SYSTEMS · WARRANTY OPERATIONS</div></div><div class="user">● &nbsp; Claims administrator</div></header>
+<main>
+  <div class="heading"><div><h1>Warranty Claims Dashboard</h1><p class="lead">Track, inspect and resolve customer battery warranty claims.</p></div><div class="today">Operations overview&nbsp; / &nbsp;Claims</div></div>
+  <section class="metrics" aria-label="Claim summary">
+    <div class="metric total"><div class="label">TOTAL CLAIMS</div><div class="num" id="totalCount">15</div></div>
+    <div class="metric new"><div class="label">NEW</div><div class="num" id="newCount">0</div></div>
+    <div class="metric inspect"><div class="label">INSPECTION</div><div class="num" id="inspectionCount">0</div></div>
+    <div class="metric approved"><div class="label">APPROVED</div><div class="num" id="approvedCount">0</div></div>
+    <div class="metric rejected"><div class="label">REJECTED</div><div class="num" id="rejectedCount">0</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>All warranty claims</h2><div class="tools">
+      <input id="searchInput" type="search" placeholder="Search claim no. or serial…" aria-label="Search by claim number or serial">
+      <select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>New</option><option>Inspection</option><option>Approved</option><option>Rejected</option></select>
+    </div></div>
+    <div class="table-wrap"><table><thead><tr><th>Claim number</th><th>Battery serial</th><th>Model</th><th>City</th><th>Claim date</th><th>Status</th><th>Action</th></tr></thead><tbody id="claimsBody"></tbody></table></div>
+  </section>
+ 
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const seedClaims = [
+ {claimNo:"WC-1001",serial:"MB12-240518-0042",model:"MB-12V-100Ah",city:"Mysuru",date:"2026-11-28",status:"Inspection"},
+ {claimNo:"WC-1002",serial:"MB24-240602-0018",model:"MB-24V-150Ah",city:"Bengaluru",date:"2026-11-29",status:"New"},
+ {claimNo:"WC-1003",serial:"MB12-240610-0091",model:"MB-12V-80Ah",city:"Mandya",date:"2026-11-30",status:"Approved"},
+ {claimNo:"WC-1004",serial:"MB48-240615-0027",model:"MB-48V-200Ah",city:"Hubballi",date:"2026-12-01",status:"Inspection"},
+ {claimNo:"WC-1005",serial:"MB12-240621-0063",model:"MB-12V-100Ah",city:"Mangaluru",date:"2026-12-01",status:"Rejected"},
+ {claimNo:"WC-1006",serial:"MB24-240628-0035",model:"MB-24V-120Ah",city:"Tumakuru",date:"2026-12-02",status:"New"},
+ {claimNo:"WC-1007",serial:"MB12-240703-0088",model:"MB-12V-80Ah",city:"Hassan",date:"2026-12-02",status:"Inspection"},
+ {claimNo:"WC-1008",serial:"MB48-240709-0044",model:"MB-48V-200Ah",city:"Belagavi",date:"2026-12-03",status:"Approved"},
+ {claimNo:"WC-1009",serial:"MB12-240714-0072",model:"MB-12V-100Ah",city:"Shivamogga",date:"2026-12-03",status:"New"},
+ {claimNo:"WC-1010",serial:"MB24-240720-0011",model:"MB-24V-150Ah",city:"Udupi",date:"2026-12-04",status:"Inspection"},
+ {claimNo:"WC-1011",serial:"MB12-240725-0056",model:"MB-12V-80Ah",city:"Chikkamagaluru",date:"2026-12-04",status:"Rejected"},
+ {claimNo:"WC-1012",serial:"MB48-240801-0099",model:"MB-48V-200Ah",city:"Davanagere",date:"2026-12-05",status:"New"},
+ {claimNo:"WC-1013",serial:"MB24-240807-0022",model:"MB-24V-120Ah",city:"Kolar",date:"2026-12-06",status:"Approved"},
+ {claimNo:"WC-1014",serial:"MB12-240812-0068",model:"MB-12V-100Ah",city:"Chamarajanagar",date:"2026-12-07",status:"Inspection"},
+ {claimNo:"WC-1015",serial:"MB48-240818-0031",model:"MB-48V-200Ah",city:"Bengaluru",date:"2026-12-08",status:"New"}
+];
+let claims;
+try { claims = JSON.parse(localStorage.getItem("megampClaims")) || seedClaims.map(c=>({...c})); }
+catch { claims = seedClaims.map(c=>({...c})); }
+const statuses=["New","Inspection","Approved","Rejected"];
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("megampClaims",JSON.stringify(claims));}
+function badge(status){return `<span class="pill p-${status.toLowerCase()}">${status}</span>`;}
+function render(){
+ const counts={New:0,Inspection:0,Approved:0,Rejected:0}; claims.forEach(c=>counts[c.status]++);
+ $("totalCount").textContent=claims.length;
+ $("newCount").textContent=counts.New;$("inspectionCount").textContent=counts.Inspection;
+ $("approvedCount").textContent=counts.Approved;$("rejectedCount").textContent=counts.Rejected;
+ const q=$("searchInput").value.trim().toLowerCase(), filter=$("statusFilter").value;
+ const rows=claims.filter(c=>(c.claimNo.toLowerCase().includes(q)||c.serial.toLowerCase().includes(q))&&(filter==="All"||c.status===filter));
+ $("claimsBody").innerHTML=rows.length?rows.map(c=>{
+  let action=c.status==="New"?`<button class="action" data-id="${c.claimNo}" data-next="Inspection">Start inspection →</button>`:
+   c.status==="Inspection"?`<div class="decision"><button class="action approve" data-id="${c.claimNo}" data-next="Approved">Approve</button><button class="action reject" data-id="${c.claimNo}" data-next="Rejected">Reject</button></div>`:
+   `<button class="action" disabled>Completed</button>`;
+  return `<tr><td class="claim">${c.claimNo}</td><td class="serial">${c.serial}</td><td>${c.model}</td><td>${c.city}</td><td>${c.date}</td><td>${badge(c.status)}</td><td>${action}</td></tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">No claims match your search.</td></tr>`;
+}
+$("claimsBody").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-id]");if(!btn)return;
+ const claim=claims.find(c=>c.claimNo===btn.dataset.id);if(!claim)return;
+ const next=btn.dataset.next;if(!statuses.includes(next))return;
+ claim.status=next;save();render();showToast(`${claim.claimNo} moved to ${next}.`);
+});
+$("searchInput").addEventListener("input",render);$("statusFilter").addEventListener("change",render);
+let toastTimer;function showToast(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200);}
+render();
+</script>
+</body></html>
